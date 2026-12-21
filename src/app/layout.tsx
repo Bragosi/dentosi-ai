@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Clerkprovider from "@/src/components/clerk-provider";
 import UserSync from "../components/UserSync";
+import TanStackProvider from "../components/providers/TanStackProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    <TanStackProvider>
     <Clerkprovider>
       <html
         lang="en"
@@ -32,5 +34,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </body>
       </html>
     </Clerkprovider>
+        </TanStackProvider>
   );
 }

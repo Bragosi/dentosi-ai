@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Header from "../components/landing/Header";
 import Hero from "../components/landing/Hero";
 import HowitWorks from "../components/landing/HowitWorks";
@@ -8,20 +9,27 @@ import Footer from "../components/landing/Footer";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
-export default async function Home() {
+// Reads the Clerk session at request time, so it renders inside <Suspense>
+// and the rest of the landing page can still be prerendered.
+async function RedirectIfSignedIn() {
   const user = await currentUser();
+  if (user) redirect("/dashboard");
+  return null;
+}
 
-  if(user) redirect("/dashboard");
-  
+export default function Home() {
   return (
     <div className="min-h-screen bg-background">
+      <Suspense fallback={null}>
+        <RedirectIfSignedIn />
+      </Suspense>
       <Header />
-      <Hero/>
-      <HowitWorks/>
-      <WhatToAsk/>
-      <PricingSection/>
-      <CTA/>
-      <Footer/>
+      <Hero />
+      <HowitWorks />
+      <WhatToAsk />
+      <PricingSection />
+      <CTA />
+      <Footer />
     </div>
   );
 }
