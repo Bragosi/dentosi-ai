@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { MicIcon, CalendarIcon } from "lucide-react";
-import { Button } from "@base-ui/react/button";
+import { Button } from "../ui/button";
 
 function CTA() {
   return (
