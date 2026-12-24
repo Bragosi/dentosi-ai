@@ -51,17 +51,17 @@ async function NextAppointment() {
         {/* Appointment Details */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="size-8 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center">
               <UserIcon className="size-4 text-primary" />
             </div>
-            <div>
-              <p className="font-medium text-sm">{nextAppointment.doctorName}</p>
+            <div className="min-w-0">
+              <p className="font-medium text-sm truncate">{nextAppointment.doctorName}</p>
               <p className="text-xs text-muted-foreground">{nextAppointment.reason}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="size-8 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center">
               <CalendarIcon className="size-4 text-primary" />
             </div>
             <div>
@@ -73,7 +73,7 @@ async function NextAppointment() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="size-8 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center">
               <ClockIcon className="size-4 text-primary" />
             </div>
             <div>

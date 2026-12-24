@@ -7,22 +7,22 @@ import { Card, CardContent } from "../ui/card";
 
 export default function MainActions() {
   return (
-    <div className="grid md:grid-cols-2 gap-8 mb-12">
+    <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:gap-8 mb-8 sm:mb-12">
       {/* AI Voice Assistant */}
       <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30">
         <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <CardContent className="relative p-8">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-linear-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <Image src="/audio.png" alt="Voice AI" width={32} height={32} className="w-10" />
+        <CardContent className="relative p-5 sm:p-8">
+          <div className="flex items-center gap-4 mb-5 sm:mb-6">
+            <div className="size-12 sm:size-16 shrink-0 bg-linear-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Image src="/audio.png" alt="Voice AI" width={32} height={32} className="w-8 sm:w-10" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-2">AI Voice Assistant</h3>
-              <p className="text-muted-foreground">Get instant dental advice through voice calls</p>
+              <h3 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2">AI Voice Assistant</h3>
+              <p className="text-sm sm:text-base text-muted-foreground">Get instant dental advice through voice calls</p>
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 bg-primary rounded-full"></div>
               <span className="text-sm">24/7 availability</span>
@@ -54,18 +54,18 @@ export default function MainActions() {
       {/* Book Appointment */}
       <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30">
         <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <CardContent className="relative p-8">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-linear-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <Image src="/calendar.png" alt="Calendar" width={32} height={32} className="w-10" />
+        <CardContent className="relative p-5 sm:p-8">
+          <div className="flex items-center gap-4 mb-5 sm:mb-6">
+            <div className="size-12 sm:size-16 shrink-0 bg-linear-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Image src="/calendar.png" alt="Calendar" width={32} height={32} className="w-8 sm:w-10" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-2">Book Appointment</h3>
-              <p className="text-muted-foreground">Schedule with verified dentists in your area</p>
+              <h3 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2">Book Appointment</h3>
+              <p className="text-sm sm:text-base text-muted-foreground">Schedule with verified dentists in your area</p>
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 bg-primary rounded-full"></div>
               <span className="text-sm">Verified dental professionals</span>

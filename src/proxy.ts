@@ -1,5 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
+// No routes are protected here, so /api/webhooks/clerk is reachable by Clerk's servers
+// (they have no session). If you add auth.protect() later, keep that path public —
+// the webhook is secured by its signature (verifyWebhook), not by a session.
 export default clerkMiddleware();
 
 export const config = {

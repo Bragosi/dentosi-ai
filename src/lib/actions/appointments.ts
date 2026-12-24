@@ -3,6 +3,7 @@
 import { Prisma } from "@/src/generated/prisma/client";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "../prisma";
+import { getOrCreateDbUser } from "../clerk-user-sync";
 import { AppointmentStatus } from "@/src/generated/prisma/client";
 
 type AppointmentWithRelations = Prisma.AppointmentGetPayload<{
@@ -63,8 +64,8 @@ export async function getUserAppointments() {
     const { userId } = await auth();
     if (!userId) throw new Error("You must be logged in to view appointments");
 
-    // find user by clerkId from authenticated session
-    const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    // find (or, for a brand-new account, create) the db user for this Clerk session
+    const user = await getOrCreateDbUser(userId);
     if (!user) throw new Error("User not found. Please ensure your account is properly set up.");
 
     const appointments = await prisma.appointment.findMany({
@@ -88,7 +89,7 @@ export async function getUserAppointmentStats() {
     const { userId } = await auth();
     if (!userId) throw new Error("You must be authenticated");
 
-    const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    const user = await getOrCreateDbUser(userId);
 
     if (!user) throw new Error("User not found");
 
@@ -151,7 +152,7 @@ export async function bookAppointment(input: BookAppointmentInput) {
       throw new Error("Doctor, date, and time are required");
     }
 
-    const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    const user = await getOrCreateDbUser(userId);
     if (!user) throw new Error("User not found. Please ensure your account is properly set up.");
 
     const appointment = await prisma.appointment.create({

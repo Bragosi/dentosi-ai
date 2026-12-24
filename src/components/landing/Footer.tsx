@@ -2,14 +2,14 @@ import Image from "next/image";
 
 function Footer() {
   return (
-    <footer className="px-6 py-12 border-t bg-muted/30">
+    <footer className="px-4 sm:px-6 py-10 sm:py-12 border-t bg-muted/30">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8">
-          <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="col-span-2 space-y-4 md:col-span-1">
             <div className="flex items-center gap-2">
               <Image
                 src="/logo.png"
-                alt="DentWise Logo"
+                alt="Dentosi Logo"
                 width={32}
                 height={32}
                 className="w-8 h-8"
@@ -25,18 +25,18 @@ function Footer() {
             <h4 className="font-medium mb-3">Product</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-foreground">
+                <a href="#how-it-works" className="hover:text-foreground">
                   How it works
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <a href="#pricing" className="hover:text-foreground">
                   Pricing
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
-                  FAQ
+                <a href="#features" className="hover:text-foreground">
+                  Features
                 </a>
               </li>
             </ul>

@@ -134,7 +134,7 @@ function VapiWidget() {
     <div className="max-w-5xl mx-auto px-4 flex flex-col overflow-hidden pb-20">
       {/* TITLE */}
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold font-mono">
+        <h1 className="text-2xl sm:text-3xl font-bold font-mono text-balance">
           <span>Talk to Your </span>
           <span className="text-primary uppercase">AI Dental Assistant</span>
         </h1>
@@ -145,7 +145,7 @@ function VapiWidget() {
 
       {/* VIDEO CALL AREA */}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8">
         {/* AI ASSISTANT CARD */}
 
         <Card className="bg-card/90 backdrop-blur-sm border border-border overflow-hidden relative">
@@ -193,7 +193,7 @@ function VapiWidget() {
               </div>
             </div>
 
-            <h2 className="text-xl font-bold text-foreground">DentWise AI</h2>
+            <h2 className="text-xl font-bold text-foreground">Dentosi AI</h2>
             <p className="text-sm text-muted-foreground mt-1">Dental Assistant</p>
 
             {/* SPEAKING INDICATOR */}
@@ -259,7 +259,7 @@ function VapiWidget() {
             {messages.map((msg, index) => (
               <div key={index} className="message-item animate-in fade-in duration-300">
                 <div className="font-semibold text-xs text-muted-foreground mb-1">
-                  {msg.role === "assistant" ? "DentWise AI" : "You"}:
+                  {msg.role === "assistant" ? "Dentosi AI" : "You"}:
                 </div>
                 <p className="text-foreground">{msg.content}</p>
               </div>
@@ -268,7 +268,7 @@ function VapiWidget() {
             {callEnded && (
               <div className="message-item animate-in fade-in duration-300">
                 <div className="font-semibold text-xs text-primary mb-1">System:</div>
-                <p className="text-foreground">Call ended. Thank you for using DentWise AI!</p>
+                <p className="text-foreground">Call ended. Thank you for using Dentosi AI!</p>
               </div>
             )}
           </div>

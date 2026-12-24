@@ -9,6 +9,7 @@ import { useGetAppointments } from "@/src/hooks/use-appointments";
 import { useUser } from "@clerk/nextjs";
 import { SettingsIcon } from "lucide-react";
 import RecentAppointments from "@/src/components/admin/RecentAppointment";
+import PageHero from "@/src/components/PageHero";
 
 function AdminDashboardClient() {
   const { user } = useUser();
@@ -29,30 +30,14 @@ function AdminDashboardClient() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12">
         {/* ADMIN WELCOME SECTION */}
-        <div className="mb-12 flex items-center justify-between bg-gradient-to-br from-primary/10 via-primary/5 to-background rounded-3xl p-8 border border-primary/20">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-primary">Admin Dashboard</span>
-            </div>
-            <div>
-              <h1 className="text-4xl font-bold mb-2">
-                Welcome back, {user?.firstName || "Admin"}!
-              </h1>
-              <p className="text-muted-foreground">
-                Manage doctors, oversee appointments, and monitor your dental practice performance.
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            <div className="w-32 h-32 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center">
-              <SettingsIcon className="w-16 h-16 text-primary" />
-            </div>
-          </div>
-        </div>
+        <PageHero
+          badge="Admin Dashboard"
+          title={<>Welcome back, {user?.firstName || "Admin"}!</>}
+          description="Manage doctors, oversee appointments, and monitor your dental practice performance."
+          visual={<SettingsIcon className="size-14 text-primary" />}
+        />
 
         <AdminStats
           totalDoctors={stats.totalDoctors}
@@ -75,7 +60,7 @@ function LoadingUI() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12">
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />

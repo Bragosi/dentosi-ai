@@ -5,22 +5,22 @@ import Image from "next/image";
 
 function Hero() {
   return (
-    <section className="relative h-screen flex items-center overflow-hidden pt-20">
+    <section className="relative flex min-h-svh items-center overflow-hidden pt-24 pb-16 lg:pt-20 lg:pb-0">
       {/* GRID BG  */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-muted/5 to-primary/5">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-20"></div>
       </div>
 
       {/* GRADIENT ORBS */}
-      <div className="absolute top-20 left-1/4 w-72 h-72 bg-gradient-to-r from-primary/20 to-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-gradient-to-r from-primary/15 to-primary/5 rounded-full blur-3xl" />
+      <div className="absolute top-20 left-1/4 size-56 sm:size-72 bg-gradient-to-r from-primary/20 to-primary/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-1/4 size-64 sm:size-96 bg-gradient-to-r from-primary/15 to-primary/5 rounded-full blur-3xl" />
 
-      <div className="relative z-10 w-full px-6">
+      <div className="relative z-10 w-full px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* LEFT CONTENT */}
-            <div className="space-y-10">
-              <div className="space-y-6">
+            <div className="space-y-8 text-center lg:space-y-10 lg:text-left">
+              <div className="space-y-5 sm:space-y-6">
                 {/* BADGE */}
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/10 to-primary/5 rounded-full border border-primary/20 backdrop-blur-sm">
                   <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
@@ -30,7 +30,7 @@ function Hero() {
                 </div>
 
                 {/* MAIN HEADING */}
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
+                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
                   <span className="bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent">
                     Your dental
                   </span>
@@ -45,23 +45,23 @@ function Hero() {
                 </h1>
 
                 {/* SUBTITLE */}
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-xl font-medium">
+                <p className="mx-auto max-w-xl text-base leading-relaxed font-medium text-muted-foreground sm:text-lg lg:mx-0">
                   Chat with our AI dental assistant for instant advice, book smart appointments, and
                   get personalized care recommendations. Available 24/7.
                 </p>
               </div>
 
               {/* CTA BUTTONS */}
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
                 <SignUpButton mode="modal">
-                  <Button size={"lg"}>
+                  <Button size={"lg"} className="w-full sm:w-auto">
                     <MicIcon className="mr-2 size-5" />
                     Try voice agent
                   </Button>
                 </SignUpButton>
 
                 <SignUpButton mode="modal">
-                  <Button size={"lg"} variant={"outline"}>
+                  <Button size={"lg"} variant={"outline"} className="w-full sm:w-auto">
                     <CalendarIcon className="mr-2 size-5" />
                     Book appointment
                   </Button>
@@ -69,8 +69,8 @@ function Hero() {
               </div>
 
               {/* USER TESTIMONIALS */}
-              <div className="pt-8">
-                <div className="flex items-center gap-6">
+              <div className="pt-2 lg:pt-8">
+                <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6 lg:items-center">
                   {/* USER AVATARS */}
                   <div className="flex -space-x-3">
                     <Image
@@ -78,41 +78,41 @@ function Hero() {
                       alt="Jessica Davis"
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
+                      className="size-10 rounded-full object-cover ring-4 ring-background sm:size-12"
                     />
                     <Image
                       src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face"
                       alt="Sam Miller"
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
+                      className="size-10 rounded-full object-cover ring-4 ring-background sm:size-12"
                     />
                     <Image
                       src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face"
                       alt="Anna Lopez"
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
+                      className="size-10 rounded-full object-cover ring-4 ring-background sm:size-12"
                     />
                     <Image
                       src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&h=100&fit=crop&crop=face"
                       alt="Mike Rodriguez"
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
+                      className="size-10 rounded-full object-cover ring-4 ring-background sm:size-12"
                     />
                     <Image
                       src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=100&h=100&fit=crop&crop=face"
                       alt="Katie Lee"
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
+                      className="size-10 rounded-full object-cover ring-4 ring-background sm:size-12"
                     />
                   </div>
 
                   {/* RATING AND STATS */}
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-center gap-2 sm:justify-start">
                       <div className="flex items-center gap-1">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <StarIcon key={star} className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -131,16 +131,17 @@ function Hero() {
 
             {/* RIGHT CONTENT - HERO IMAGE */}
 
-            <div className="relative lg:pl-8">
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:pl-8">
               {/* GRADIENT ORBS */}
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl rotate-45 blur-xl"></div>
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-primary/15 to-primary/5 rounded-full blur-2xl"></div>
 
               <Image
                 src={"/hero.png"}
-                alt="DentWise AI"
+                alt="Dentosi AI"
                 width={600}
                 height={600}
+                priority
                 className="w-full h-auto"
               />
             </div>

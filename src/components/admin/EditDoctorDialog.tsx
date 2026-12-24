@@ -16,6 +16,7 @@ import { Button } from "../ui/button";
 import { useUpdateDoctor } from "@/src/hooks/use-doctors";
 import { formatPhoneNumber } from "@/src/lib/utils";
 import { Doctor } from "@/src/generated/prisma/browser";
+import DoctorImageUpload from "./DoctorImageUpload";
 
 interface EditDoctorDialogProps {
   isOpen: boolean;
@@ -25,6 +26,8 @@ interface EditDoctorDialogProps {
 
 function EditDoctorDialog({ doctor, isOpen, onClose }: EditDoctorDialogProps) {
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(doctor);
+
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   const updateDoctorMutation = useUpdateDoctor();
 
@@ -51,7 +54,7 @@ function EditDoctorDialog({ doctor, isOpen, onClose }: EditDoctorDialogProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Edit Doctor</DialogTitle>
           <DialogDescription>Update doctor information and status.</DialogDescription>
@@ -59,7 +62,21 @@ function EditDoctorDialog({ doctor, isOpen, onClose }: EditDoctorDialogProps) {
 
         {editingDoctor && (
           <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Profile Photo</Label>
+              <DoctorImageUpload
+                currentImageUrl={doctor?.imageUrl}
+                onChange={(imageUrl) =>
+                  // functional update: the upload is async, so don't overwrite edits made meanwhile
+                  setEditingDoctor((prev) =>
+                    prev ? { ...prev, imageUrl: imageUrl ?? doctor?.imageUrl ?? "" } : prev
+                  )
+                }
+                onUploadingChange={setIsUploadingImage}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
                 <Input
@@ -100,7 +117,7 @@ function EditDoctorDialog({ doctor, isOpen, onClose }: EditDoctorDialogProps) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="gender">Gender</Label>
                 <Select
@@ -146,7 +163,7 @@ function EditDoctorDialog({ doctor, isOpen, onClose }: EditDoctorDialogProps) {
           <Button
             onClick={handleSave}
             className="bg-primary hover:bg-primary/90"
-            disabled={updateDoctorMutation.isPending}
+            disabled={isUploadingImage || updateDoctorMutation.isPending}
           >
             {updateDoctorMutation.isPending ? "Saving..." : "Save Changes"}
           </Button>

@@ -14,6 +14,7 @@ import { Button } from "../ui/button";
 import { useCreateDoctor } from "@/src/hooks/use-doctors";
 import { Gender } from "@/src/generated/prisma/enums";
 import { formatPhoneNumber } from "@/src/lib/utils";
+import DoctorImageUpload from "./DoctorImageUpload";
 
 interface AddDoctorDialogProps {
   isOpen: boolean;
@@ -30,6 +31,9 @@ function AddDoctorDialog({ isOpen, onClose }: AddDoctorDialogProps) {
     isActive: true,
   });
 
+  const [imageUrl, setImageUrl] = useState<string | undefined>();
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+
   const createDoctorMutation = useCreateDoctor();
 
   const handlePhoneChange = (value: string) => {
@@ -38,7 +42,7 @@ function AddDoctorDialog({ isOpen, onClose }: AddDoctorDialogProps) {
   };
 
   const handleSave = () => {
-    createDoctorMutation.mutate({ ...newDoctor }, { onSuccess: handleClose });
+    createDoctorMutation.mutate({ ...newDoctor, imageUrl }, { onSuccess: handleClose });
   };
 
   const handleClose = () => {
@@ -51,18 +55,30 @@ function AddDoctorDialog({ isOpen, onClose }: AddDoctorDialogProps) {
       gender: "MALE",
       isActive: true,
     });
+    setImageUrl(undefined);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Add New Doctor</DialogTitle>
           <DialogDescription>Add a new doctor to your practice.</DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label>Profile Photo</Label>
+            {/* remounts on open so a previous preview doesn't linger */}
+            {isOpen && (
+              <DoctorImageUpload
+                onChange={setImageUrl}
+                onUploadingChange={setIsUploadingImage}
+              />
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="new-name">Name *</Label>
               <Input
@@ -103,7 +119,7 @@ function AddDoctorDialog({ isOpen, onClose }: AddDoctorDialogProps) {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="new-gender">Gender</Label>
               <Select
@@ -152,6 +168,7 @@ function AddDoctorDialog({ isOpen, onClose }: AddDoctorDialogProps) {
               !newDoctor.name ||
               !newDoctor.email ||
               !newDoctor.specialty ||
+              isUploadingImage ||
               createDoctorMutation.isPending
             }
           >

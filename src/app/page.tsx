@@ -8,12 +8,13 @@ import CTA from "../components/landing/CTA";
 import Footer from "../components/landing/Footer";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { isAdminUser } from "../lib/admin";
 
 // Reads the Clerk session at request time, so it renders inside <Suspense>
 // and the rest of the landing page can still be prerendered.
 async function RedirectIfSignedIn() {
   const user = await currentUser();
-  if (user) redirect("/dashboard");
+  if (user) redirect(isAdminUser(user) ? "/admin" : "/dashboard");
   return null;
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "../Navbar";
 import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
+import PageHero from "../PageHero";
 
 function ProPlanRequired() {
   return (
@@ -10,37 +11,19 @@ function ProPlanRequired() {
       <Navbar />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12">
         {/* Access Denied Section */}
-        <div className="relative mb-12 overflow-hidden">
-          <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-background rounded-3xl p-8 border border-primary/20">
-            <div className="relative z-10 flex items-center justify-between">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
-                  <LockIcon className="w-4 h-4 text-primary" />
-                  <span className="text-sm font-medium text-primary">Pro Feature</span>
-                </div>
-                <div>
-                  <h1 className="text-4xl font-bold mb-2">Voice Assistant Access Required</h1>
-                  <p className="text-muted-foreground">
-                    Upgrade to AI Pro or AI Basic to unlock unlimited voice consultations with our
-                    AI dental assistant.
-                  </p>
-                </div>
-              </div>
-
-              <div className="hidden lg:block">
-                <div className="w-32 h-32 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center">
-                  <MicIcon className="w-16 h-16 text-primary" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <PageHero
+          badge="Pro Feature"
+          badgeIcon={<LockIcon className="size-4 text-primary" />}
+          title="Voice Assistant Access Required"
+          description="Upgrade to AI Pro or AI Basic to unlock unlimited voice consultations with our AI dental assistant."
+          visual={<MicIcon className="size-14 text-primary" />}
+        />
 
         {/* Upgrade Card */}
         <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30 max-w-2xl mx-auto">
-          <CardContent className="relative p-8 text-center">
+          <CardContent className="relative p-6 sm:p-8 text-center">
             <div className="w-20 h-20 bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
               <LockIcon className="w-10 h-10 text-primary" />
             </div>
